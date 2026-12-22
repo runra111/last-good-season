@@ -1,4 +1,5 @@
 // Changed by agentic-web. See README.md in this folder for what changed.
+// Changed again for Last Good Season. See runtime/README.md.
 // engine.js — top-level orchestration: load a published network from an origin,
 // compile it (HOCON -> filter chain -> validate -> AgentNetwork), and run it. Owns
 // the intrinsics (LLM client, sandbox, trace) and implements resolveRemote, the
@@ -9,7 +10,7 @@ import { AgentNetwork, validateNetwork, parseExternalAgent, redactSlyData, ChatM
 import { LlmClient } from "./llm.js";
 import { ToolSandbox } from "./sandbox.js";
 import { TraceBus } from "./trace.js";
-import { fetchManifest, fetchText, resolveUrl, RemoteRegistry } from "./remote.js";
+import { fetchManifest, fetchText, resolveUrl, RemoteRegistry, PUBLIC_FILE_TIMEOUT_MS } from "./remote.js";
 import { DeadlineClock, runAgent, toolFailure } from "./runner.js";
 import { McpClient } from "./mcp.js";
 import { fallbackModel, normalizeModelName } from "./model.js";
@@ -195,13 +196,6 @@ export class Engine {
     }, composition);
   }
 
-  // Load the prebuilt LangChain.js AgentRunner bundle and use it as the loop.
-  async enableLangChain() {
-    const mod = await import("./generated/agent-runner.bundle.js");
-    this.agentRunner = mod.runAgentLangChain || mod.default;
-    return this.agentRunner;
-  }
-
   // Compile the origin's own published front network.
   async loadTop() {
     const span = this.trace.start("compile", { origin: hostOf(this.originUrl), what: "top network" });
@@ -210,18 +204,6 @@ export class Engine {
       const entry = manifest.networks[0];
       // Set manifest early so resolveRemote/resolveMcp policy checks have it.
       this.top = { manifest, base };
-      const hasConfiguredModel = !!String(this.modelOverride || "").trim();
-      const hasRealKey = !!(this.byokKey && this.byokKey !== "demo");
-      if ((hasConfiguredModel || hasRealKey) && this.routerOverride
-          && !sameRouter(this.routerOverride, manifest.llm_router?.base_url)
-          && await isPublishedMockRouter(this.routerOverride)) {
-        const oldRouter = this.routerOverride;
-        this.routerOverride = manifest.llm_router?.byok_router || "";
-        this.trace.note("router_correction", {
-          origin: hostOf(base), from: oldRouter, to: this.routerOverride,
-          reason: "saved router is another nsDeploy site's published mock endpoint",
-        });
-      }
       const { network, bundleUrl, integrity, llm, validation: v } = await this._compile(base, manifest, entry, { isTop: true });
       this.top = { network, base, bundleUrl, integrity, manifest, llm };
       const loadActions = typeof location !== "undefined" && new URL(base).origin !== location.origin
@@ -300,7 +282,7 @@ export class Engine {
 
   async _loadPublishedLinks(base, networkName) {
     try {
-      const resp = await fetch(resolveUrl(base, "/links.json"), { cache: "no-store", credentials: "omit" });
+      const resp = await fetch(resolveUrl(base, "/links.json"), { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(PUBLIC_FILE_TIMEOUT_MS) });
       if (!resp.ok) return {};
       const doc = await resp.json();
       return doc?.networks?.[networkName] || {};

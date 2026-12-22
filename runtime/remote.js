@@ -1,20 +1,26 @@
 // remote.js — the RemoteNetworkLoader intrinsic: fetch a peer origin's published
 // Changed by agentic-web. See README.md in this folder for what changed.
+// Changed again for Last Good Season. See runtime/README.md.
 // agent network (manifest + HOCON + coded-tool bundle) and make it runnable
 // locally. This is the "fetch-and-run-locally" cross-origin composition model:
 // there is no agent server — the caller's browser runs the peer's published files.
 
+// A site that accepts the connection and never answers must not hold the visitor's page.
+export const PUBLIC_FILE_TIMEOUT_MS = 8000;
+const inTime = () => AbortSignal.timeout(PUBLIC_FILE_TIMEOUT_MS);
+
 export async function fetchManifest(originUrl) {
   const base = originUrl.replace(/\/$/, "");
   const url = `${base}/agent-manifest.json`;
-  const resp = await fetch(url, { credentials: "omit" }); // public file: send no cookies
+  const resp = await fetch(url, { credentials: "omit", signal: inTime() }); // public file: send no cookies
   if (!resp.ok) throw new Error(`manifest fetch ${resp.status} for ${url}`);
   const manifest = await resp.json();
+  if (!Array.isArray(manifest?.networks) || !manifest.networks.length) throw new Error(`${url} lists no agent networks`);
   return { manifest, base, url };
 }
 
 export async function fetchText(url) {
-  const resp = await fetch(url, { credentials: "omit" }); // public file: send no cookies
+  const resp = await fetch(url, { credentials: "omit", signal: inTime() }); // public file: send no cookies
   if (!resp.ok) throw new Error(`fetch ${resp.status} for ${url}`);
   return resp.text();
 }

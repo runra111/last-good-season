@@ -1,5 +1,6 @@
 // llm.js — the LlmClient intrinsic: an OpenAI-compatible chat-completions client.
 // Changed by agentic-web. See README.md in this folder for what changed.
+// Changed again for Last Good Season. See runtime/README.md.
 
 import { assertModelForRouter, normalizeModelName } from "./model.js";
 import { ProviderError } from "./provider-error.js";
@@ -12,6 +13,11 @@ function hostOf(url) {
 export function isMockResponse(configuredMock, routeKind, model) {
   return !!configuredMock || routeKind === "mock" || /neuro-san-mock/.test(model || "");
 }
+
+// The page may answer for the model with its own code (browser://rules). It is a fixed
+// script, not a language model, and the page says so wherever it is used.
+let localScript = null;
+export function setLocalScript(script) { localScript = script; }
 
 export function browserMockCompletion(messages = [], tools = []) {
   const called = new Set(messages.filter((m) => m?.role === "tool" && m.name).map((m) => m.name));
@@ -98,9 +104,10 @@ export class LlmClient {
     }
 
     try {
-      if (this.baseUrl === "browser://mock") {
+      if (this.baseUrl === "browser://rules" || this.baseUrl === "browser://mock") {
         signal?.throwIfAborted?.();
-        const result = browserMockCompletion(messages, tools);
+        const result = this.baseUrl === "browser://rules" && localScript
+          ? localScript(messages, tools) : browserMockCompletion(messages, tools);
         if (result.content) {
           onContentDelta?.(result.content);
           this.trace?.update(span, { streamChunk: result.content });

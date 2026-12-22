@@ -1,5 +1,6 @@
 // runner.js — the AgentRunner intrinsic.
 // Changed by agentic-web. See README.md in this folder for what changed.
+// Changed again for Last Good Season. See runtime/README.md.
 //
 // Two interchangeable implementations of one agent's LLM tool-calling loop:
 //   * runAgentManual   — a dependency-free reference loop (default).
@@ -48,6 +49,17 @@ export function requiresThirdPartyApproval(ref, baseOrigin) {
     return externalMcpProxy || target.origin !== base.origin;
   } catch {
     // Invalid or opaque destinations must never bypass the consent boundary.
+    return true;
+  }
+}
+
+// A library is a site, not an origin: two libraries may share one host, each in its own
+// folder (spec 1.2, "a web origin or subpath"). So a partner network in any other folder
+// needs the visitor's approval, even on this page's origin.
+export function isOtherSite(ref, baseOrigin) {
+  try {
+    return RemoteRegistry.peerOf(ref, baseOrigin).folder !== new URL(baseOrigin).href.replace(/\/$/, "");
+  } catch {
     return true;
   }
 }
@@ -655,7 +667,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       });
       return `Skipped ${entry.label || host}: ${budgetReason}. Continue with available results and do not retry it.`;
     }
-    if (requiresThirdPartyApproval(entry.url, ctx.baseOrigin)) {
+    if (isOtherSite(entry.url, ctx.baseOrigin)) {
       // The third-party peer has not been fetched yet, so consent genuinely
       // precedes contact. A network published by this same site stays local.
       const est = {
@@ -665,7 +677,7 @@ export async function dispatchToolCall(ctx, entry, args, parentSpan, chain) {
       let decision;
       try {
         decision = await ctx.requestConsent?.({
-          kind: "network", peerLabel: entry.label || host, peerOrigin: host, requestText, est,
+          kind: "network", peerLabel: entry.label || host, peerOrigin: RemoteRegistry.peerOf(entry.url, ctx.baseOrigin).folder, requestText, est,
         });
       } catch (err) {
         releaseRemoteBudget(ctx.composition, budgetKey);
