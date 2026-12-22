@@ -1,0 +1,801 @@
+{
+ "recorded": "2026-12-22",
+ "model": "qwen3-vl:4b-instruct",
+ "conversations": [
+  {
+   "question": "Which varieties must be regrown this season, and why?",
+   "seconds": 9.1,
+   "events": [
+    {
+     "at": 2,
+     "type": "turn.started",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 431,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "website_get_due_list",
+      "callId": "call_cmco5get",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 433,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "website_get_due_list",
+      "callId": "call_cmco5get",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": "{\"action\":\"http://localhost:8120/pellworth_seed_library#get_due_list\",\"requestId\":\"bf1c5b45-bac3-4f3c-8b5e-8afbc8346204:0\",\"status\":\"succeeded\",\"result\":{\"library\":\"Pellworth Seed Library\",\"slug\":\"pellworth\",\"season\":2027,\"position\":{\"eastK"
+    },
+    {
+     "at": 9088,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "This season, the following varieties must be regrown:\n\n1. **Lantern beet** (*Beta vulgaris*) - Status: *last-chance*. Only 119 living seeds remain, and 115 are needed. Germination rate is 61.2% now, dropping to 56.9% next season. Last chan…"
+    },
+    {
+     "at": 9088,
+     "type": "turn.completed",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    }
+   ],
+   "answer": "This season, the following varieties must be regrown:\n\n1. **Lantern beet** (*Beta vulgaris*) - Status: *last-chance*. Only 119 living seeds remain, and 115 are needed. Germination rate is 61.2% now, dropping to 56.9% next season. Last chance to regrow until 2027.\n2. **Moon Barge squash** (*Cucurbita pepo*) - Status: *last-chance*. Only 32 living seeds remain, and 29 are needed. Germination rate is 66.1% now, dropping to 54.1% next season. Last chance to regrow until 2027.\n3. **Dusk Flour maize** (*Zea mays*) - Status: *last-chance*. 316 living seeds remain, but 286 are needed. Germination rate is 67.7% now, dropping to 55.8% next season. Last chance to regrow until 2027.\n4. **Ember Flint maize** (*Zea mays*) - Status: *last-chance*. 311 living seeds remain, but 286 are needed. Germination rate is 73.1% now, dropping to 61.8% next season. Last chance to regrow until 2027.\n5. **Cloud Ear lettuce** (*Lactuca sativa*) - Status: *due*. 610 living seeds remain, but only 29 are needed. Germination rate is 50.8% now, dropping to 38.6% next season. Last chance to regrow until 2033.\n6. **Red Quill onion** (*Allium cepa*) - Status: *due*. 1006 living seeds remain, but 286 are needed. Germination rate is 67.1% now, dropping to 57.2% next season. Last chance to regrow until 2032.",
+   "steps": [
+    {
+     "text": "Front desk reads what must be regrown",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "asked_visitor": []
+  },
+  {
+   "question": "Until which year can Red Quill onion wait?",
+   "seconds": 2.9,
+   "events": [
+    {
+     "at": 2,
+     "type": "turn.started",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 618,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "collection_keeper",
+      "callId": "call_fxezayak",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 619,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "collection_keeper",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 1137,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "collection_keeper",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "website_get_due_list",
+      "callId": "call_xjhoc2gn",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 1138,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "collection_keeper",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "website_get_due_list",
+      "callId": "call_xjhoc2gn",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": "{\"action\":\"http://localhost:8120/pellworth_seed_library#get_due_list\",\"requestId\":\"da4a0af6-874b-4a8f-a171-b1cd5909e91c:0\",\"status\":\"succeeded\",\"result\":{\"library\":\"Pellworth Seed Library\",\"slug\":\"pellworth\",\"season\":2027,\"position\":{\"eastK"
+    },
+    {
+     "at": 2129,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "collection_keeper",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "Red Quill onion can still be regrown until 2032. Its germination is currently at 67.1%, but it is marked as \"due\" for regrowth this season."
+    },
+    {
+     "at": 2129,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "collection_keeper",
+      "callId": "call_fxezayak",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": "{\"cruse\":1,\"text\":\"Red Quill onion can still be regrown until 2032. Its germination is currently at 67.1%, but it is marked as \\\"due\\\" for regrowth this season.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8120\",\"network\":\"pellworth_s"
+    },
+    {
+     "at": 2919,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "Red Quill onion can still be regrown until 2032."
+    },
+    {
+     "at": 2919,
+     "type": "turn.completed",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    }
+   ],
+   "answer": "Red Quill onion can still be regrown until 2032.",
+   "steps": [
+    {
+     "text": "Front desk asks the collection keeper",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    },
+    {
+     "text": "Collection keeper reads what must be regrown",
+     "depth": 1,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "asked_visitor": []
+  },
+  {
+   "question": "Ask Orrin Fell Seed Library if it could grow pel-flour-dusk (Zea mays, last-chance).",
+   "seconds": 6.1,
+   "events": [
+    {
+     "at": 2,
+     "type": "turn.started",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 823,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "orrin_fell_seed_library",
+      "callId": "call_bl8kbb8h",
+      "kind": "remote network"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 1133,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2266,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "plot_planner",
+      "callId": "call_o17mtu80",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2267,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-3"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 3503,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-3"
+     },
+     "tool": {
+      "name": "website_offer_grow_outs",
+      "callId": "call_qxt9rhct",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 3563,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-3"
+     },
+     "tool": {
+      "name": "website_offer_grow_outs",
+      "callId": "call_qxt9rhct",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": "{\"action\":\"http://localhost:8122/orrin_fell_seed_library#offer_grow_outs\",\"requestId\":\"aa1c3c41-7e87-4ae0-8be1-adad4b57626f:0\",\"status\":\"succeeded\",\"result\":{\"possible\":true,\"entries\":[{\"id\":\"orr-onion-frost\",\"species\":\"Allium cepa\",\"plot\":"
+    },
+    {
+     "at": 4159,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-3"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "You can grow \"pel-flour-dusk\" (Zea mays, last-chance) in plot O1."
+    },
+    {
+     "at": 4159,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "plot_planner",
+      "callId": "call_o17mtu80",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": "{\"cruse\":1,\"text\":\"You can grow \\\"pel-flour-dusk\\\" (Zea mays, last-chance) in plot O1.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8122\",\"network\":\"orrin_fell_seed_library\",\"agent\":\"plot_planner\",\"invocation\":\"cruse-3\"}}"
+    },
+    {
+     "at": 5059,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8122",
+      "network": "orrin_fell_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "You can grow \"pel-flour-dusk\" (Zea mays, last-chance) in plot O1."
+    },
+    {
+     "at": 5059,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "orrin_fell_seed_library",
+      "callId": "call_bl8kbb8h",
+      "kind": "remote network"
+     },
+     "error": null,
+     "preview": "{\"cruse\":1,\"text\":\"You can grow \\\"pel-flour-dusk\\\" (Zea mays, last-chance) in plot O1.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8122\",\"network\":\"orrin_fell_seed_library\",\"agent\":\"seed_librarian\",\"invocation\":\"cruse-2\"}}"
+    },
+    {
+     "at": 6096,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "Orrin Fell Seed Library can grow \"pel-flour-dusk\" (Zea mays, last-chance) in plot O1."
+    },
+    {
+     "at": 6096,
+     "type": "turn.completed",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    }
+   ],
+   "answer": "Orrin Fell Seed Library can grow \"pel-flour-dusk\" (Zea mays, last-chance) in plot O1.",
+   "steps": [
+    {
+     "text": "Front desk contacts another library: orrin_fell_seed_library",
+     "depth": 0,
+     "away": true,
+     "failed": false
+    },
+    {
+     "text": "Orrin Fell Seed Library, Front desk asks the plot planner",
+     "depth": 1,
+     "away": true,
+     "failed": false
+    },
+    {
+     "text": "Orrin Fell Seed Library, Plot planner works out what the plots can take",
+     "depth": 2,
+     "away": true,
+     "failed": false
+    }
+   ],
+   "asked_visitor": [
+    "Contact Orrin Fell Seed Library?"
+   ]
+  },
+  {
+   "question": "Could Dusk Flour maize grow in plot P3? Have it checked.",
+   "seconds": 3.6,
+   "events": [
+    {
+     "at": 2,
+     "type": "turn.started",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 640,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "plot_planner",
+      "callId": "call_vpgnbxon",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 641,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 1852,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "website_check_plan",
+      "callId": "call_k647blu7",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 1853,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "website_check_plan",
+      "callId": "call_k647blu7",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": "{\"action\":\"http://localhost:8120/pellworth_seed_library#check_plan\",\"requestId\":\"8be85765-6a96-40e7-8261-76094bc08ea7:0\",\"status\":\"succeeded\",\"result\":{\"ok\":false,\"problems\":[\"Dusk Flour: plot P3 has 12 m², 36 m² needed\",\"plot P3 needs 36 m"
+    },
+    {
+     "at": 2516,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "Plot P3 has only 12 m² available, but \"Dusk Flour\" requires 36 m². It cannot grow there."
+    },
+    {
+     "at": 2516,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "plot_planner",
+      "callId": "call_vpgnbxon",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": "{\"cruse\":1,\"text\":\"Plot P3 has only 12 m² available, but \\\"Dusk Flour\\\" requires 36 m². It cannot grow there.\",\"presentation\":null,\"source\":{\"origin\":\"localhost:8120\",\"network\":\"pellworth_seed_library\",\"agent\":\"plot_planner\",\"invocation\":\"c"
+    },
+    {
+     "at": 3584,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "Dusk Flour maize cannot grow in plot P3 because it requires 36 m², and plot P3 only has 12 m² available."
+    },
+    {
+     "at": 3584,
+     "type": "turn.completed",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    }
+   ],
+   "answer": "Dusk Flour maize cannot grow in plot P3 because it requires 36 m², and plot P3 only has 12 m² available.",
+   "steps": [
+    {
+     "text": "Front desk asks the plot planner",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    },
+    {
+     "text": "Plot planner has a planting checked",
+     "depth": 1,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "asked_visitor": []
+  },
+  {
+   "question": "Agree a season plan with the other libraries.",
+   "seconds": 16.2,
+   "events": [
+    {
+     "at": 2,
+     "type": "turn.started",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 708,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "plot_planner",
+      "callId": "call_qadrkq63",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 710,
+     "type": "agent.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 1462,
+     "type": "tool.started",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "website_run_season_round",
+      "callId": "call_c5e0vnq7",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": null
+    },
+    {
+     "at": 2805,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": {
+      "name": "website_run_season_round",
+      "callId": "call_c5e0vnq7",
+      "kind": "website"
+     },
+     "error": null,
+     "preview": "{\"action\":\"http://localhost:8120/pellworth_seed_library#run_season_round\",\"requestId\":\"3e100b0b-4863-4393-abe2-1f35fcddfd8a:0\",\"status\":\"succeeded\",\"result\":{\"version\":2,\"season\":2027,\"agreed_with\":[\"Tansy Quay Seed Library\",\"Orrin Fell See"
+    },
+    {
+     "at": 9387,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "plot_planner",
+      "invocationId": "cruse-2"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "The season plan has been agreed upon with Tansy Quay Seed Library and Orrin Fell Seed Library. Here’s what’s growing:\n\n- **Pellworth Seed Library**: \n  - Lamplighter squash (Cucurbita pepo) in P1\n  - Lantern beet (Beta vulgaris) in P1\n  - …"
+    },
+    {
+     "at": 9387,
+     "type": "tool.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": {
+      "name": "plot_planner",
+      "callId": "call_qadrkq63",
+      "kind": "agent"
+     },
+     "error": null,
+     "preview": "{\"cruse\":1,\"text\":\"The season plan has been agreed upon with Tansy Quay Seed Library and Orrin Fell Seed Library. Here’s what’s growing:\\n\\n- **Pellworth Seed Library**: \\n  - Lamplighter squash (Cucurbita pepo) in P1\\n  - Lantern beet (Bet"
+    },
+    {
+     "at": 16235,
+     "type": "agent.completed",
+     "source": {
+      "origin": "localhost:8120",
+      "network": "pellworth_seed_library",
+      "agent": "seed_librarian",
+      "invocationId": "cruse-1"
+     },
+     "tool": null,
+     "error": null,
+     "preview": "The season plan has been agreed upon with Tansy Quay Seed Library and Orrin Fell Seed Library. Here’s what’s growing:\n\n- **Pellworth Seed Library**:\n  - Lamplighter squash (Cucurbita pepo) in P1\n  - Lantern beet (Beta vulgaris) in P1\n  - M…"
+    },
+    {
+     "at": 16235,
+     "type": "turn.completed",
+     "source": null,
+     "tool": null,
+     "error": null,
+     "preview": null
+    }
+   ],
+   "answer": "The season plan has been agreed upon with Tansy Quay Seed Library and Orrin Fell Seed Library. Here’s what’s growing:\n\n- **Pellworth Seed Library**:\n  - Lamplighter squash (Cucurbita pepo) in P1\n  - Lantern beet (Beta vulgaris) in P1\n  - Moon Barge squash (Cucurbita pepo) in P2\n  - Cloud Ear lettuce (Lactuca sativa) in P1\n  - Red Quill onion (Allium cepa) in P1\n\n- **Tansy Quay Seed Library**:\n  - Gull Eye cowpea (Vigna unguiculata) in T1\n  - Harbour Buoy squash (Cucurbita pepo) in T1\n  - Keel Green squash (Cucurbita pepo) in T2\n  - Anchor Rust beet (Beta vulgaris) in T1\n\n- **Orrin Fell Seed Library**:\n  - Frostkeeper onion (Allium cepa) in O1\n  - Ember Flint maize (Zea mays) in O1\n  - Dusk Flour maize (Zea mays) in O2\n  - Cairn bean (Phaseolus vulgaris) in O1\n  - Hearth beet (Beta vulgaris) in O1\n\nThe following varieties have no place:\n- Crag maize (Zea mays)\n- Slate onion (Allium cepa)\n- Windowsill lettuce (Lactuca sativa)\n\nThe plan is not yet signed. Let me know if you'd like to sign it.",
+   "steps": [
+    {
+     "text": "Front desk asks the plot planner",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    },
+    {
+     "text": "Plot planner runs the season round with the other libraries",
+     "depth": 1,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "asked_visitor": [
+    "Contact Tansy Quay Seed Library?",
+    "Contact Orrin Fell Seed Library?"
+   ]
+  }
+ ]
+}
