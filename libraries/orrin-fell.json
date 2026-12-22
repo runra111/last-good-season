@@ -1,0 +1,120 @@
+{
+  "slug": "orrin-fell",
+  "network": "orrin_fell_seed_library",
+  "name": "Orrin Fell Seed Library",
+  "place": "A hill farm co-operative with three terraces",
+  "season": 2027,
+  "position": {
+    "eastKm": 3.6,
+    "northKm": 11.8
+  },
+  "sharesPlotPositions": false,
+  "rules": {
+    "maxGrowOuts": 5,
+    "maxGuests": 3,
+    "refuses": [
+      "Cucurbita pepo"
+    ]
+  },
+  "plots": [
+    {
+      "code": "O1",
+      "x": -610,
+      "y": -240,
+      "areaM2": 70,
+      "note": "Low terrace"
+    },
+    {
+      "code": "O2",
+      "x": 90,
+      "y": 60,
+      "areaM2": 40,
+      "note": "Barn terrace"
+    },
+    {
+      "code": "O3",
+      "x": 640,
+      "y": 420,
+      "areaM2": 40,
+      "note": "High terrace"
+    }
+  ],
+  "outside": [],
+  "collection": [
+    {
+      "id": "orr-onion-frost",
+      "name": "Frostkeeper onion",
+      "species": "Allium cepa",
+      "seeds": 542,
+      "initial": 0.93,
+      "test": {
+        "date": "2025-03-10",
+        "germination": 0.82
+      },
+      "store": {
+        "moisture": 8.5,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "orr-onion-slate",
+      "name": "Slate onion",
+      "species": "Allium cepa",
+      "seeds": 2600,
+      "initial": 0.94,
+      "test": {
+        "date": "2025-03-10",
+        "germination": 0.85
+      },
+      "store": {
+        "moisture": 8.5,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "orr-bean-cairn",
+      "name": "Cairn bean",
+      "species": "Phaseolus vulgaris",
+      "seeds": 90,
+      "initial": 0.95,
+      "test": {
+        "date": "2019-04-01",
+        "germination": 0.9
+      },
+      "store": {
+        "moisture": 12,
+        "celsius": 14
+      }
+    },
+    {
+      "id": "orr-maize-crag",
+      "name": "Crag maize",
+      "species": "Zea mays",
+      "seeds": 1500,
+      "initial": 0.97,
+      "test": {
+        "date": "2024-03-10",
+        "germination": 0.92
+      },
+      "store": {
+        "moisture": 10,
+        "celsius": 13
+      }
+    },
+    {
+      "id": "orr-beet-ember",
+      "name": "Hearth beet",
+      "species": "Beta vulgaris",
+      "seeds": 900,
+      "initial": 0.91,
+      "test": {
+        "date": "2022-04-01",
+        "germination": 0.84
+      },
+      "store": {
+        "moisture": 9.5,
+        "celsius": 13
+      }
+    }
+  ]
+}

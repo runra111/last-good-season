@@ -1,0 +1,155 @@
+{
+  "slug": "pellworth",
+  "network": "pellworth_seed_library",
+  "name": "Pellworth Seed Library",
+  "place": "A shelf in a town library and three allotment plots",
+  "season": 2027,
+  "position": {
+    "eastKm": 0,
+    "northKm": 0
+  },
+  "sharesPlotPositions": true,
+  "rules": {
+    "maxGrowOuts": 5,
+    "maxGuests": 2,
+    "refuses": []
+  },
+  "plots": [
+    {
+      "code": "P1",
+      "x": -420,
+      "y": 120,
+      "areaM2": 60,
+      "note": "Canal allotment"
+    },
+    {
+      "code": "P2",
+      "x": 210,
+      "y": -90,
+      "areaM2": 24,
+      "note": "School yard"
+    },
+    {
+      "code": "P3",
+      "x": 60,
+      "y": 380,
+      "areaM2": 12,
+      "note": "Library roof beds"
+    }
+  ],
+  "outside": [
+    {
+      "species": "Beta vulgaris",
+      "x": 700,
+      "y": 300,
+      "note": "a neighbour's chard seed crop"
+    }
+  ],
+  "collection": [
+    {
+      "id": "pel-flint-ember",
+      "name": "Ember Flint maize",
+      "species": "Zea mays",
+      "seeds": 427,
+      "initial": 0.97,
+      "test": {
+        "date": "2025-02-10",
+        "germination": 0.9
+      },
+      "store": {
+        "moisture": 10,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "pel-flour-dusk",
+      "name": "Dusk Flour maize",
+      "species": "Zea mays",
+      "seeds": 467,
+      "initial": 0.96,
+      "test": {
+        "date": "2025-02-10",
+        "germination": 0.87
+      },
+      "store": {
+        "moisture": 10,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "pel-beet-lantern",
+      "name": "Lantern beet",
+      "species": "Beta vulgaris",
+      "seeds": 195,
+      "initial": 0.92,
+      "test": {
+        "date": "2022-03-02",
+        "germination": 0.8
+      },
+      "store": {
+        "moisture": 10,
+        "celsius": 17
+      }
+    },
+    {
+      "id": "pel-onion-quill",
+      "name": "Red Quill onion",
+      "species": "Allium cepa",
+      "seeds": 1500,
+      "initial": 0.94,
+      "test": {
+        "date": "2025-02-20",
+        "germination": 0.84
+      },
+      "store": {
+        "moisture": 8,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "pel-lettuce-cloud",
+      "name": "Cloud Ear lettuce",
+      "species": "Lactuca sativa",
+      "seeds": 1200,
+      "initial": 0.98,
+      "test": {
+        "date": "2023-03-15",
+        "germination": 0.9
+      },
+      "store": {
+        "moisture": 6.5,
+        "celsius": 15
+      }
+    },
+    {
+      "id": "pel-bean-barge",
+      "name": "Bargeman bean",
+      "species": "Phaseolus vulgaris",
+      "seeds": 180,
+      "initial": 0.96,
+      "test": {
+        "date": "2022-03-15",
+        "germination": 0.94
+      },
+      "store": {
+        "moisture": 10,
+        "celsius": 16
+      }
+    },
+    {
+      "id": "pel-squash-moon",
+      "name": "Moon Barge squash",
+      "species": "Cucurbita pepo",
+      "seeds": 49,
+      "initial": 0.95,
+      "test": {
+        "date": "2025-02-10",
+        "germination": 0.86
+      },
+      "store": {
+        "moisture": 7.5,
+        "celsius": 15
+      }
+    }
+  ]
+}

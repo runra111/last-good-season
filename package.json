@@ -1,0 +1,13 @@
+{
+  "name": "last-good-season",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "python tests/browser/run.py"
+  }
+}
