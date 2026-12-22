@@ -94,6 +94,7 @@ export async function seasonRound(libraries, { onStep = () => {}, swaps = true }
   const settle = (key, entries) => plan.set(key, entries.map((entry) => ({ ...entry, guest: items.get(entry.id).owner !== key })));
 
   let stopped = "";
+  let aloneIds = [];
   const reasons = new Map();
   try {
     for (const library of libraries) {
@@ -104,8 +105,8 @@ export async function seasonRound(libraries, { onStep = () => {}, swaps = true }
         onStep({ type: "alone", key: library.key, entries: plan.get(library.key) });
       } catch (error) { lose(library, error); plan.delete(library.key); }
     }
-    const alone = value();
-    onStep({ type: "alone-total", value: alone, left: unplaced().map((item) => item.id) });
+    aloneIds = [...holder().keys()];
+    onStep({ type: "alone-total", value: value(), left: unplaced().map((item) => item.id) });
 
     for (let pass = 0; pass < 5; pass += 1) {
       let moved = false;
@@ -215,6 +216,7 @@ export async function seasonRound(libraries, { onStep = () => {}, swaps = true }
     left: unplaced().map((item) => ({ id: item.id, reasons: [...reasons].filter(([key]) => key.startsWith(`${item.id}@`)).map(([key, reason]) => ({ key: key.slice(item.id.length + 1), reason })) })),
     placed: [...placed].map(([id, key]) => ({ id, key })),
     value: value(),
+    aloneIds,
     checks,
     between,
     cards: Object.fromEntries(cards),
