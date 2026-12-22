@@ -1,5 +1,5 @@
 // Serves the built sites on this computer, each on its own port and so its own origin.
-//   node tools/serve.mjs [--dir dist] [--prefix /sub/path]
+//   node tools/serve.mjs [--dir dist] [--prefix sub/path] [--one-origin]
 // Headers are those GitHub Pages sends: CORS open, framing allowed.
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
@@ -32,8 +32,12 @@ export function serveFolder(folder, port, prefix = "") {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const option = (name, other) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : other; };
   const dir = path.resolve(option("--dir", "dist"));
-  const prefix = option("--prefix", "");
-  for (const [name, port] of [["pellworth", 8120], ["tansy-quay", 8121], ["orrin-fell", 8122], ["garden", 8123]]) {
+  const inner = option("--prefix", "").replace(/^\/+|\/+$/g, "");
+  const prefix = inner && `/${inner}`;
+  if (process.argv.includes("--one-origin")) {
+    await serveFolder(dir, 8120, prefix);
+    console.log(`all sites: http://localhost:8120${prefix}/`);
+  } else for (const [name, port] of [["pellworth", 8120], ["tansy-quay", 8121], ["orrin-fell", 8122], ["garden", 8123]]) {
     await serveFolder(path.join(dir, name), port, prefix);
     console.log(`${name}: http://localhost:${port}${prefix}/`);
   }

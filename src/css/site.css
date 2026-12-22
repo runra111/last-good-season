@@ -57,8 +57,8 @@ label { display: block; font-weight: 500; }
 /* The collection: 100 seeds a tray, a year on a ruler. */
 .collection { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--gap); padding: clamp(12px, 2.4vw, 34px) var(--side) 40px; }
 .lead { display: grid; gap: 16px; max-width: 50rem; }
-.who { font-size: 1rem; }
-.invented { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1.5px dashed var(--ink); }
+.who { font-size: 1rem; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.invented { display: inline-block; padding: 1px 8px; border: 1.5px dashed var(--ink); }
 .intro { max-width: 39rem; }
 .year { align-self: end; font: 200 clamp(5rem, 15.5vw, 15.5rem)/0.72 var(--narrow); letter-spacing: -0.045em; margin-bottom: -0.02em; }
 .trays { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--trays, 7), minmax(0, 1fr)); gap: var(--gap); margin-top: 26px; }
@@ -173,13 +173,16 @@ label { display: block; font-weight: 500; }
 #settings { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
 #model-form { display: grid; gap: 12px; padding: 4px 0 18px; }
 .recorded { display: grid; gap: 10px; }
+.recorded button { text-align: left; font-weight: 400; }
 .chat { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .messages { list-style: none; padding: 0; display: grid; gap: 14px; max-height: 620px; overflow: auto; }
 .msg { padding: 14px 18px; background: var(--husk); max-width: 44rem; overflow-wrap: anywhere; }
 .msg.you { background: var(--beet); color: var(--husk); justify-self: end; }
 .msg.error { background: transparent; border: 1.5px dashed var(--ink); }
 .msg .source { display: block; font: 600 0.98rem var(--narrow); margin-bottom: 3px; }
-.msg p + p { margin-top: 8px; }
+.msg p + p, .msg ul { margin: 8px 0 0; }
+.msg ul { padding-left: 20px; list-style: disc; }
+.msg ul + p { margin-top: 8px; }
 .steps { list-style: none; margin: 0 0 10px; padding: 0; font: 400 1rem/1.4 var(--narrow); }
 .steps li { padding: 2px 0 2px calc(var(--depth, 0) * 18px); }
 .steps li.failed { text-decoration: line-through; }
@@ -225,7 +228,9 @@ dialog .row { margin-top: 16px; }
 .kit form, .kit .aside { display: grid; gap: 18px; align-content: start; min-width: 0; }
 fieldset { border: 0; border-top: 1.5px solid var(--ink); margin: 0; padding: 14px 0 0; display: grid; gap: 12px; min-width: 0; }
 legend { font-weight: 600; font-size: 1.2rem; padding: 0 12px 0 0; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; }
+#next { display: grid; gap: 8px; }
+#next h3 { margin-top: 10px; }
 .line-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; padding-bottom: 14px; border-bottom: 1px solid rgb(43 15 30 / 0.35); }
 .line-row label { font: 500 1rem var(--narrow); }
 .tick { display: flex; gap: 10px; align-items: center; min-height: 36px; font-weight: 400; }
@@ -255,3 +260,11 @@ legend { font-weight: 600; font-size: 1.2rem; padding: 0 12px 0 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* The garden is another site, so it wears the drawer's colours the other way round. */
+.garden { --maize: #4a1232; --ink: #fff6dc; --husk: #2b0f1e; --beet: #f0c94a; }
+.garden .waiting .bead { background: #6d2a4e; }
+.garden .waiting .hull { stroke: #4a1232; }
+.garden .page #calls li { border-color: rgb(255 246 220 / 0.35); }
+.garden .foot { background: #2b0f1e; color: #fff6dc; }
+.garden .foot :focus-visible { outline-color: #fff6dc; }

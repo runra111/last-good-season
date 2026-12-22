@@ -1,7 +1,7 @@
 // A quick check of any agentic website, run in this browser: can another site read it, and
 // does its agent network hold together? It covers the public files only. The full check,
 // with a browser that uses the page, is the conformance tool of the spec's repository.
-import { AgentNetwork, validateNetwork } from "../../runtime/model.js";
+import { AgentNetwork, validateNetwork } from "../../runtime/kernel.js";
 import { parseHocon } from "../../runtime/hocon.js";
 
 const TIMEOUT_MS = 8000;

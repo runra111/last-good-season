@@ -36,7 +36,7 @@ export function readResult(content) {
 export function dueText(value) {
   const last = value.varieties.filter((row) => row.status === "last-chance");
   const due = value.varieties.filter((row) => row.status === "due");
-  const line = (row) => `${row.name} (${percent(row.germination)} alive, ${row.living} living seeds, ${row.needed} needed)`;
+  const line = (row) => `${row.name} (${percent(row.germination)} alive, ${row.living} living seeds, ${row.needed} needed${row.status === "due" ? `, can be regrown until ${row.canBeRegrownUntil}` : ""})`;
   const parts = [];
   if (last.length) parts.push(`Last chance this season at ${value.library}: ${list(last.map(line))}.`);
   if (due.length) parts.push(`Due, but can still wait a year: ${list(due.map(line))}.`);

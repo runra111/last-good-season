@@ -118,8 +118,8 @@ export function whyNot(library, item, entries) {
       && !entries.some((entry) => clash(library, plots, { species: item.species, plot: plot.code }, entry)));
     if (!open.length) return `another ${crop.name.toLowerCase()} is planned within ${Math.round(crop.isolationM)} m`;
   }
-  if (entries.length >= library.rules.maxGrowOuts) return `all ${library.rules.maxGrowOuts} grow-outs of the season are taken`;
-  if (item.guest && entries.filter((entry) => entry.guest).length >= library.rules.maxGuests) return `all ${library.rules.maxGuests} guest places are taken`;
+  if (entries.length >= library.rules.maxGrowOuts) return `the season's limit of ${library.rules.maxGrowOuts} is reached`;
+  if (item.guest && entries.filter((entry) => entry.guest).length >= library.rules.maxGuests) return `the limit of ${library.rules.maxGuests} for other libraries is reached`;
   return "no plot has enough space left";
 }
 

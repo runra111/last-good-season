@@ -2,7 +2,7 @@
 // shows each step as it happens, and says what is answering.
 import { readSettings, startEngine } from "../agents/assistant.js";
 import { sampleQueries } from "../agents/publish.js";
-import { el, $ } from "./dom.js";
+import { answerNodes, el, $ } from "./dom.js";
 
 const NAMES = {
   seed_librarian: "Front desk", collection_keeper: "Collection keeper", plot_planner: "Plot planner",
@@ -57,7 +57,7 @@ export class Chat {
 
   showMode() {
     $("#mode").textContent = this.settings
-      ? `Answering now: ${this.settings.model} at ${new URL(this.settings.router).host}, with your key. Every tool call and check is live.`
+      ? `Answering now: ${this.settings.model} at ${new URL(this.settings.router).host}, with your key. A model can word a fact wrongly. The numbers and plans on this page come from code.`
       : "Answering now: a fixed script, not a language model. It chooses the tools by simple rules. The agents, the calls to other sites and the numbers are live. Add your own model below for open questions.";
     $("#set-clear").hidden = !this.settings;
   }
@@ -87,8 +87,7 @@ export class Chat {
   }
 
   say(who, text, { source = "", steps = null } = {}) {
-    const paragraphs = String(text).split(/\n{2,}/).map((part) => el("p", {}, part));
-    const node = el("li", { class: `msg ${who}` }, source ? el("span", { class: "source" }, source) : "", steps || "", ...paragraphs);
+    const node = el("li", { class: `msg ${who}` }, source ? el("span", { class: "source" }, source) : "", steps || "", ...answerNodes(text));
     this.list.append(node);
     this.list.scrollTop = this.list.scrollHeight;
     return node;
@@ -115,6 +114,7 @@ export class Chat {
     this.list.append(node);
     this.log = [];
     let streamed = "";
+    let final = "";
     const started = performance.now();
     const depth = new Map();
     const rows = new Map();
@@ -122,7 +122,7 @@ export class Chat {
     const nameOf = (source) => this.season.partners.find((partner) => partner.url.endsWith(`/${source.network}`))?.name || source.network;
     try {
       for await (const event of this.engine.streamTurn(question)) {
-        this.log.push({ at: Math.round(performance.now() - started), type: event.type, source: event.source, tool: event.tool, error: event.error, preview: event.resultPreview });
+        if (event.type !== "agent.output.delta") this.log.push({ at: Math.round(performance.now() - started), type: event.type, source: event.source, tool: event.tool, error: event.error, preview: event.resultPreview });
         if (event.type === "tool.started") {
           const level = (depth.get(event.source?.invocationId) ?? 0);
           const other = event.source?.network !== this.engine.top.network.name;
@@ -140,11 +140,12 @@ export class Chat {
           answer.textContent = streamed;
         } else if (event.type === "turn.completed") {
           const text = event.result.text || "The agents gave no answer.";
-          answer.replaceWith(...text.split(/\n{2,}/).map((part) => el("p", {}, part)));
+          final = text;
+          answer.replaceWith(...answerNodes(text));
         }
         this.list.scrollTop = this.list.scrollHeight;
       }
-      this.last = { question, seconds: Math.round((performance.now() - started) / 100) / 10, events: this.log, answer: [...node.querySelectorAll("p")].map((part) => part.textContent).join("\n\n"), steps: [...steps.children].map((row) => ({ text: row.textContent, depth: Number(row.style.getPropertyValue("--depth")), away: row.classList.contains("away"), failed: row.classList.contains("failed") })) };
+      this.last = { question, seconds: Math.round((performance.now() - started) / 100) / 10, events: this.log, answer: final, steps: [...steps.children].map((row) => ({ text: row.textContent, depth: Number(row.style.getPropertyValue("--depth")), away: row.classList.contains("away"), failed: row.classList.contains("failed") })) };
     } catch (error) {
       node.classList.add("error");
       answer.textContent = error.message || "The agents stopped with an error.";
@@ -165,7 +166,7 @@ export class Chat {
       if (!response.ok) throw new Error("none");
       const file = await response.json();
       if (!file.conversations.length) throw new Error("none");
-      note.textContent = `Saved on ${file.recorded} with ${file.model}, run on one computer against the demo sites. These replies are not live.`;
+      note.textContent = `Saved on ${file.recorded} with ${file.model}, run on one computer against the demo sites. These replies are not live and not corrected.`;
       $("#recorded-list").replaceChildren(...file.conversations.map((item) => el("button", { type: "button", onclick: () => this.playRecording(file, item) }, item.question)));
     } catch {
       $(".recorded").hidden = true;
@@ -173,12 +174,13 @@ export class Chat {
   }
 
   playRecording(file, item) {
-    this.say("you", item.question, { source: "Recorded question" });
+    const question = this.say("you", item.question, { source: "Recorded question" });
     const steps = el("ol", { class: "steps" }, item.steps.map((step) => {
       const row = el("li", { class: `${step.away ? "away" : ""} ${step.failed ? "failed" : ""}` }, step.text);
       row.style.setProperty("--depth", step.depth || 0);
       return row;
     }));
     this.say("bot", item.answer, { source: `Recorded ${file.recorded}: ${file.model}, took ${item.seconds} seconds. Not live.`, steps });
+    this.list.scrollTop = question.offsetTop - this.list.offsetTop;
   }
 }

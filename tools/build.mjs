@@ -59,6 +59,8 @@ export async function build({ sites = LOCAL_SITES, out = path.join(ROOT, "dist")
     const files = publishedFiles(libraries.get(key), ORDER.filter((other) => other !== key).map(address));
     await write(folder, files);
     await write(folder, { ".nojekyll": "" });
+    // The recorded conversations were held on the first site's page, so only it plays them.
+    if (key !== ORDER[0]) await write(folder, { "recordings.json": '{"conversations": []}\n' });
     const list = await kitList(folder, new Set([...Object.keys(files), ".nojekyll"]));
     await write(folder, { "kit.json": `${JSON.stringify({ files: list, libraries: ORDER.map(address) }, null, 1)}\n` });
   }

@@ -1,1 +1,101 @@
-{"conversations": []}
+{
+ "recorded": "2026-12-22",
+ "model": "qwen3-vl:4b-instruct",
+ "conversations": [
+  {
+   "question": "Which varieties must be regrown this season, and why?",
+   "seconds": 9.1,
+   "steps": [
+    {
+     "text": "Front desk reads what must be regrown",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "answer": "This season, the following varieties must be regrown:\n\n1. **Lantern beet** (*Beta vulgaris*) - Status: *last-chance*. Only 119 living seeds remain, and 115 are needed. Germination rate is 61.2% now, dropping to 56.9% next season. Last chance to regrow until 2027.\n2. **Moon Barge squash** (*Cucurbita pepo*) - Status: *last-chance*. Only 32 living seeds remain, and 29 are needed. Germination rate is 66.1% now, dropping to 54.1% next season. Last chance to regrow until 2027.\n3. **Dusk Flour maize** (*Zea mays*) - Status: *last-chance*. 316 living seeds remain, but 286 are needed. Germination rate is 67.7% now, dropping to 55.8% next season. Last chance to regrow until 2027.\n4. **Ember Flint maize** (*Zea mays*) - Status: *last-chance*. 311 living seeds remain, but 286 are needed. Germination rate is 73.1% now, dropping to 61.8% next season. Last chance to regrow until 2027.\n5. **Cloud Ear lettuce** (*Lactuca sativa*) - Status: *due*. 610 living seeds remain, but only 29 are needed. Germination rate is 50.8% now, dropping to 38.6% next season. Last chance to regrow until 2033.\n6. **Red Quill onion** (*Allium cepa*) - Status: *due*. 1006 living seeds remain, but 286 are needed. Germination rate is 67.1% now, dropping to 57.2% next season. Last chance to regrow until 2032."
+  },
+  {
+   "question": "Until which year can Red Quill onion wait?",
+   "seconds": 2.9,
+   "steps": [
+    {
+     "text": "Front desk asks the collection keeper",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    },
+    {
+     "text": "Collection keeper reads what must be regrown",
+     "depth": 1,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "answer": "Red Quill onion can still be regrown until 2032."
+  },
+  {
+   "question": "Ask Orrin Fell Seed Library if it could grow pel-flour-dusk (Zea mays, last-chance).",
+   "seconds": 6.1,
+   "steps": [
+    {
+     "text": "Front desk contacts another library: orrin_fell_seed_library",
+     "depth": 0,
+     "away": true,
+     "failed": false
+    },
+    {
+     "text": "Orrin Fell Seed Library, Front desk asks the plot planner",
+     "depth": 1,
+     "away": true,
+     "failed": false
+    },
+    {
+     "text": "Orrin Fell Seed Library, Plot planner works out what the plots can take",
+     "depth": 2,
+     "away": true,
+     "failed": false
+    }
+   ],
+   "answer": "Orrin Fell Seed Library can grow \"pel-flour-dusk\" (Zea mays, last-chance) in plot O1."
+  },
+  {
+   "question": "Could Dusk Flour maize grow in plot P3? Have it checked.",
+   "seconds": 3.6,
+   "steps": [
+    {
+     "text": "Front desk asks the plot planner",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    },
+    {
+     "text": "Plot planner has a planting checked",
+     "depth": 1,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "answer": "Dusk Flour maize cannot grow in plot P3 because it requires 36 m², and plot P3 only has 12 m² available."
+  },
+  {
+   "question": "Agree a season plan with the other libraries.",
+   "seconds": 16.2,
+   "steps": [
+    {
+     "text": "Front desk asks the plot planner",
+     "depth": 0,
+     "away": false,
+     "failed": false
+    },
+    {
+     "text": "Plot planner runs the season round with the other libraries",
+     "depth": 1,
+     "away": false,
+     "failed": false
+    }
+   ],
+   "answer": "The season plan has been agreed upon with Tansy Quay Seed Library and Orrin Fell Seed Library. Here’s what’s growing:\n\n- **Pellworth Seed Library**:\n  - Lamplighter squash (Cucurbita pepo) in P1\n  - Lantern beet (Beta vulgaris) in P1\n  - Moon Barge squash (Cucurbita pepo) in P2\n  - Cloud Ear lettuce (Lactuca sativa) in P1\n  - Red Quill onion (Allium cepa) in P1\n\n- **Tansy Quay Seed Library**:\n  - Gull Eye cowpea (Vigna unguiculata) in T1\n  - Harbour Buoy squash (Cucurbita pepo) in T1\n  - Keel Green squash (Cucurbita pepo) in T2\n  - Anchor Rust beet (Beta vulgaris) in T1\n\n- **Orrin Fell Seed Library**:\n  - Frostkeeper onion (Allium cepa) in O1\n  - Ember Flint maize (Zea mays) in O1\n  - Dusk Flour maize (Zea mays) in O2\n  - Cairn bean (Phaseolus vulgaris) in O1\n  - Hearth beet (Beta vulgaris) in O1\n\nThe following varieties have no place:\n- Crag maize (Zea mays)\n- Slate onion (Allium cepa)\n- Windowsill lettuce (Lactuca sativa)\n\nThe plan is not yet signed. Let me know if you'd like to sign it."
+  }
+ ]
+}

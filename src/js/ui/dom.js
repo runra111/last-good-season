@@ -19,3 +19,28 @@ export function listWords(parts) {
   return parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 export const NUMBERS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
+/** Bold and italic marks of a model's answer as elements. Everything else stays plain text. */
+function inline(text) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/).filter(Boolean).map((part) => {
+    if (part.startsWith("**") && part.length > 4) return el("strong", {}, part.slice(2, -2));
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return el("em", {}, part.slice(1, -1));
+    return part;
+  });
+}
+
+/** An answer as paragraphs and lists. No HTML and no links are ever made from it. */
+export function answerNodes(text) {
+  const nodes = [];
+  let list = null;
+  for (const line of String(text).split(/\r?\n/)) {
+    const item = /^\s*(?:[-*•]|\d{1,2}[.)])\s+(.*)$/.exec(line);
+    if (item) {
+      if (!list) { list = el("ul"); nodes.push(list); }
+      list.append(el("li", {}, inline(item[1])));
+    } else {
+      if (line.trim()) { list = null; nodes.push(el("p", {}, inline(line.replace(/^#+\s*/, "").trim()))); }
+    }
+  }
+  return nodes.length ? nodes : [el("p", {}, "")];
+}

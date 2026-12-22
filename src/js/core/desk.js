@@ -2,7 +2,7 @@
 // it could grow, and whether a plan is sound. The page, the agents and the action bridge
 // all call these functions, so every caller gets the same rules.
 import { bestSet, checkPlan, whyNot } from "./planner.js";
-import { dueList } from "./status.js";
+import { dueList, lastGoodSeason } from "./status.js";
 import { SPECIES } from "./crops.js";
 
 const STATUSES = ["last-chance", "due"];
@@ -59,7 +59,7 @@ export const SCHEMAS = {
           items: {
             type: "object",
             additionalProperties: false,
-            required: ["id", "name", "species", "status", "germination", "germinationNext", "living", "needed"],
+            required: ["id", "name", "species", "status", "germination", "germinationNext", "living", "needed", "canBeRegrownUntil"],
             properties: {
               id: text(60),
               name: text(60),
@@ -69,6 +69,7 @@ export const SCHEMAS = {
               germinationNext: { type: "number", minimum: 0, maximum: 1 },
               living: { type: "integer", minimum: 0, maximum: 10000000 },
               needed: { type: "integer", minimum: 0, maximum: 100000 },
+              canBeRegrownUntil: { type: "integer", minimum: 2020, maximum: 2200, description: "The last year in which it can still be regrown." },
             },
           },
         },
@@ -146,7 +147,7 @@ export const SCHEMAS = {
 };
 
 export const DESCRIPTIONS = {
-  get_due_list: "Reads which varieties this seed library must regrow this season and why: species, status (last-chance means next season is too late), predicted germination now and next season, living seeds left and living seeds needed. Computed from its own store records. Changes nothing.",
+  get_due_list: "Reads which varieties this seed library must regrow this season and why: species, status (last-chance means next season is too late), predicted germination now and next season, living seeds left, living seeds needed, and the last year it can still be regrown. Computed from its own store records. Changes nothing.",
   offer_grow_outs: "Asks this seed library what it could grow this season: its own due varieties plus the requests of other libraries, chosen by its own plots, isolation distances and limits. Returns the entries it could take, each with a plot, and a reason for each one it declines. It is an offer, not a promise, and changes nothing.",
   check_plan: "Checks a plan for this seed library's plots against isolation distances, plot space, outside plantings and the season's limits. Returns ok and the problems found. Changes nothing.",
 };
@@ -167,6 +168,7 @@ export class SeedDesk {
       position: { eastKm: library.position.eastKm, northKm: library.position.northKm, reachM: Math.round(reachM) },
       varieties: dueList(library).map(({ id, name, species, status, germination, germinationNext, living, needed }) => ({
         id, name, species, status, germination: round(germination), germinationNext: round(germinationNext), living, needed,
+        canBeRegrownUntil: lastGoodSeason(library.collection.find((lot) => lot.id === id), library.season),
       })),
     };
   }

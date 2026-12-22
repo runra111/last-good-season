@@ -79,7 +79,7 @@ export function networkFile(library, partners, model = DEFAULT_MODEL) {
           `You keep the seed collection of ${library.name}.`,
           FACTS, DATA,
           "Call website_get_due_list for what must be regrown now. Call website_forecast_germination for one variety in a given year.",
-          "Give germination as a percentage. \"last-chance\" means that next season too few living seeds are left. Answer in short plain sentences.",
+          "Give germination as a percentage. \"last-chance\" means that next season too few living seeds are left. \"due\" means germination has fallen, but the variety can still wait until the year in canBeRegrownUntil. Answer in short plain sentences.",
         ].join("\n"),
         tools: ["website_get_due_list", "website_forecast_germination"],
       },
