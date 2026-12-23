@@ -4,7 +4,9 @@
 
 **Tagline:** Seed libraries whose websites agree who regrows what before the seed dies
 
-**Site:** https://runra111.github.io/pellworth-seed-library/ (after publishing)
+**Site:** https://runra111.github.io/pellworth-seed-library/
+
+**Code:** https://github.com/runra111/last-good-season
 
 **Track:** none named in the event rules that were available
 
@@ -44,7 +46,7 @@ The libraries also had to agree without showing each other their plots. The seas
 
 ## Accomplishments
 
-- The conformance tool of the spec's repository gives PASS for all four sites when served locally.
+- The conformance tool of the spec's repository gives PASS for all four published sites. It skipped one step, a request to a hosted model, because that needs a key.
 - On 300 generated cases with three libraries, the round saved 761 of 766 last-chance varieties. Planning alone saved 678. An independent solver shows that 761 is the most possible.
 - Two small language models were asked to plan one library's plots themselves. The checker refused 15 of 30 plans from one and 9 of 30 from the other.
 - A site made with the starter form joins the round in the tests.

@@ -2,11 +2,17 @@
 
     node tools/build.mjs && node tools/serve.mjs      (in another terminal)
     python tools/shots.py
+
+With --live it uses the published sites instead, and needs no local server.
 """
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+LIVE = "--live" in sys.argv
+HOME = "https://runra111.github.io/pellworth-seed-library/" if LIVE else "http://localhost:8120/"
+GARDEN = "https://runra111.github.io/quillon-street-garden/" if LIVE else "http://localhost:8123/"
 OUT = Path(__file__).resolve().parents[1] / "submission/shots"
 
 
@@ -29,7 +35,7 @@ with sync_playwright() as play:
     def shot(name):
         page.screenshot(path=OUT / f"{name}.png")
 
-    page.goto("http://localhost:8120/")
+    page.goto(HOME)
     page.locator("#garden-note").wait_for(state="visible")
     page.wait_for_timeout(600)
     shot("1-seed-trays-2027")
@@ -48,7 +54,7 @@ with sync_playwright() as play:
     page.mouse.move(5, 5)
     top(page, "#assistant", 0)
     shot("4-agents-ask-another-library")
-    page.goto("http://localhost:8120/start.html")
+    page.goto(HOME + "start.html")
     page.wait_for_selector("#partners input")
     page.click("#example")
     page.click("#check button")
@@ -56,7 +62,7 @@ with sync_playwright() as play:
     page.mouse.move(5, 5)
     top(page, "body")
     shot("5-start-a-library")
-    page.goto("http://localhost:8123/")
+    page.goto(GARDEN)
     page.locator("#suggestions button").first.wait_for()
     page.click("#find")
     allow(page, "#consent", 3)

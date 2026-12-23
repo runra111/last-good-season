@@ -2,6 +2,10 @@
 
 Seed libraries, each with its own agentic website, agree who regrows which variety before the stored seed dies.
 
+**Open it:** https://runra111.github.io/pellworth-seed-library/ (no key and no sign-in needed)
+
+![Seed trays of the Pellworth library in 2027](submission/shots/1-seed-trays-2027.png)
+
 **The problem.** A seed library keeps old garden varieties as living seed. Stored seed slowly dies, so every variety has a last season in which it can still be regrown. Varieties of one species cross if they flower too close together, and a safe planting needs many plants, so one library with a few plots cannot save everything that is due. Other libraries have free plots, but each has its own records, rules and limits.
 
 **Who it is for.** Volunteers who run seed libraries and seed swaps, and gardens that could lend a plot.
@@ -14,10 +18,10 @@ All libraries, places and seed lots in this repository are invented for the demo
 
 | Site | Folder after the build | What it is |
 | --- | --- | --- |
-| Pellworth Seed Library | `dist/pellworth` | the way in |
-| Tansy Quay Seed Library | `dist/tansy-quay` | second library |
-| Orrin Fell Seed Library | `dist/orrin-fell` | third library, keeps its plot positions to itself |
-| Quillon Street Garden | `dist/garden` | not a library: an outside site with its own agents that calls the libraries |
+| [Pellworth Seed Library](https://runra111.github.io/pellworth-seed-library/) | `dist/pellworth` | the way in |
+| [Tansy Quay Seed Library](https://runra111.github.io/tansy-quay-seed-library/) | `dist/tansy-quay` | second library |
+| [Orrin Fell Seed Library](https://runra111.github.io/orrin-fell-seed-library/) | `dist/orrin-fell` | third library, keeps its plot positions to itself |
+| [Quillon Street Garden](https://runra111.github.io/quillon-street-garden/) | `dist/garden` | not a library: an outside site with its own agents that calls the libraries |
 
 Each library site also has `start.html`: a form that makes a complete agentic site for a new library as a ZIP file, in the browser, and a check of the public files of any agentic site.
 
@@ -70,10 +74,10 @@ Two points to read with care:
 - The default router in the manifest is the fixed script (`browser://rules`, `mock: true`), because the site pays for no model. The conformance tool accepts this together with a `byok_router`. A visitor with a key runs the network on a model.
 - The spec's tool names no rule for how a network names a page action. This project uses `website_<action>` entries, as the reference skill does.
 
-The repository's own conformance tool gives **PASS** for all four sites, served on this computer. The output is in [docs/conformance](docs/conformance). Its one warning is that a local site uses http. The one step it skipped is a request to a real hosted model, which needs a key. Run it again after publishing:
+The repository's own conformance tool gives **PASS** for all four published sites (23 December 2026, tool at commit `1dea725`). The output is in [docs/conformance](docs/conformance). The step it skipped is a request to a real hosted model, which needs a key. To repeat it:
 
 ```
-node conformance/check_site.mjs https://<your address>/
+node conformance/check_site.mjs https://runra111.github.io/pellworth-seed-library/
 ```
 
 The runtime is a copy of the reference runtime with small changes, listed in [runtime/README.md](runtime/README.md).

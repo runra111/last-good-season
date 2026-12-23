@@ -3,11 +3,14 @@
     node tools/build.mjs && node tools/serve.mjs      (in another terminal)
     python tools/record_screen.py
 
+With --live it records the published sites instead, and needs no local server.
+
 The times match submission/script.md. A drawn pointer shows where the clicks happen; nothing
 else is added to the picture. Needs Edge, Playwright and imageio-ffmpeg.
 """
 import base64
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -16,7 +19,7 @@ import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "http://localhost:8120/"
+SITE = "https://runra111.github.io/pellworth-seed-library/" if "--live" in sys.argv else "http://localhost:8120/"
 LENGTH = 103.0
 POINTER = """() => {
   const dot = document.createElement('div');
