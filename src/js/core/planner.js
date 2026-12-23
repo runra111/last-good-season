@@ -148,7 +148,8 @@ export function checkPlan(library, entries) {
     sound.push({ ...entry, crop, at: plot });
   }
   for (const [code, area] of used) {
-    if (area > plots.get(code).areaM2 + 1e-9) problems.push(`plot ${code} needs ${Math.round(area * 10) / 10} m² and has ${plots.get(code).areaM2} m²`);
+    const shared = sound.filter((entry) => entry.at.code === code).length > 1; // one crop alone is judged above
+    if (shared && area > plots.get(code).areaM2 + 1e-9) problems.push(`plot ${code} needs ${Math.round(area * 10) / 10} m² and has ${plots.get(code).areaM2} m²`);
   }
   for (let i = 0; i < sound.length; i += 1) {
     for (let j = i + 1; j < sound.length; j += 1) {

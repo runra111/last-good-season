@@ -166,7 +166,7 @@ export class Chat {
       if (!response.ok) throw new Error("none");
       const file = await response.json();
       if (!file.conversations.length) throw new Error("none");
-      note.textContent = `Saved on ${file.recorded} with ${file.model}, run on one computer against the demo sites. These replies are not live and not corrected.`;
+      note.textContent = `Saved on ${file.recorded} with a small open language model, run on one computer against the demo sites. Each reply names the model. They are not live and not corrected.`;
       $("#recorded-list").replaceChildren(...file.conversations.map((item) => el("button", { type: "button", onclick: () => this.playRecording(file, item) }, item.question)));
     } catch {
       $(".recorded").hidden = true;

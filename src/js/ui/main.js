@@ -120,7 +120,7 @@ class Page {
       const lost = [...result.missing, ...result.failed.map((row) => ({ name: this.season.labelOf(row.key), reason: row.reason }))];
       const missing = lost.length ? ` ${lost.map((row) => `${row.name} is not in the plan: ${row.reason}.`).join(" ")}` : "";
       $("#round-status").textContent = others
-        ? `Agreed with ${others} ${others === 1 ? "library" : "libraries"} after ${result.questions} questions. Every library checked its own part.${missing}`
+        ? `Agreed with ${others} ${others === 1 ? "library" : "libraries"} after ${this.season.calls.filter((call) => call.question !== "open").length} questions to them. Every library checked its own part.${missing}`
         : `No other library took part, so the plan is still ours alone.${missing}`;
     } catch (error) {
       $("#round-status").textContent = `The round stopped: ${error.message}`;
