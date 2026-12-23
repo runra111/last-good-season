@@ -1,0 +1,72 @@
+Page check: opening the page, typing a stand-in OpenRouter key (your key never goes into the page).
+Conformance check, published files: http://localhost:8121/
+Read: http://localhost:8121/agent-manifest.json (200)
+Read: http://localhost:8121/links.json (200)
+Read: http://localhost:8121/tansy_quay_seed_library.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found http://localhost:8121/agent-manifest.json.
+WARN    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses http on this computer, which is fine for testing. The published site must use https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          http://localhost:8121/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists tansy_quay_seed_library (front_man seed_librarian, hocon ./tansy_quay_seed_library.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          BYOK router: https://openrouter.ai/api/v1.
+          INFO: The default router, "browser://rules", is a scripted mock: mock is true. A visitor's own key runs the network on a model, at the byok_router or at the router of the key's provider, so the page check tests the site with a key (§4).
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          peer_policy is open: any http(s) partner except deny_origins, after the visitor agrees.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          http://localhost:8121/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          http://localhost:8121/tansy_quay_seed_library.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          3 agents: seed_librarian, collection_keeper, plot_planner. 8 tools: website_get_due_list, website_offer_grow_outs, website_check_plan, website_forecast_germination, website_get_season_plan, website_run_season_round, website_draft_planting, website_sign_season_plan.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "seed_librarian" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: seed_librarian, collection_keeper, plot_planner.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 2 agent calls, 0 coded tools, 0 toolbox tools, 2 partner networks, 1 named link, 0 MCP servers, 10 site actions by name.
+          INFO: Lists site actions by name: website_get_due_list, website_offer_grow_outs, website_get_due_list, website_forecast_germination, website_offer_grow_outs, website_check_plan, website_get_season_plan, website_draft_planting, website_run_season_round, website_sign_season_plan. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          Partners: http://localhost:8120/pellworth_seed_library, http://localhost:8122/orrin_fell_seed_library.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_due_list, website_offer_grow_outs, website_get_due_list, website_forecast_germination, website_offer_grow_outs, website_check_plan, website_get_season_plan, website_draft_planting, website_run_season_round, website_sign_season_plan; site actions in the manifest's actions.agentTools: get_due_list, offer_grow_outs, check_plan, forecast_germination, get_season_plan, run_season_round, draft_planting, sign_season_plan.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: http://localhost:8121/ (Edg/159.0.4402.72, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 14 model requests for openrouter.ai with the instructions of plot_planner, seed_librarian, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The check typed its key in the key field its search found, as a visitor would.
+          INFO: With --local-site, the site's own address on this computer stands for its published address.
+INFO    P2 page.model: A real model accepts the page's request (§3, §6)
+          The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_due_list was offered to seed_librarian, called, and its result came back.
+          INFO: The check's turns never reached collection_keeper, so it can't say whether the page offers its tools: website_forecast_germination. This doesn't change the result.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_sign_season_plan is marked irreversible (in the manifest). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          The page asked before it contacted guest_library. The check said no, and the page sent it nothing.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check's key went only to the model router (openrouter.ai), and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
