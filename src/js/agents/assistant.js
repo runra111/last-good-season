@@ -21,6 +21,12 @@ export async function startEngine({ settings = null, asks, consent = new Map() }
     modelOverride: settings?.model || "",
   });
   engine.consent = consent;
+  // The runtime would keep the address of a library the visitor typed in localStorage.
+  // Here it lasts as long as the page, so that storage holds nothing but the season book.
+  const links = new Map();
+  engine._storedLink = (...key) => links.get(key.join(" ")) || "";
+  engine._forgetLink = (...key) => { links.delete(key.join(" ")); };
+  engine._persistLink = async (base, network, reference, target) => { links.set([base, network, reference].join(" "), target); };
   await engine.loadTop();
   engine.onConsent = asks.consent;
   engine.onActionConfirm = asks.confirm;

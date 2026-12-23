@@ -370,6 +370,23 @@ def a_site_from_the_starter_kit_joins_the_round(browser, sites):
 
 
 @test
+def a_typed_address_is_asked_about_and_not_stored(browser, sites):
+    world = World(browser, sites)
+    page = world.open("pellworth")
+    page.fill("#ask", "Ask another library by address what it could grow for us")
+    page.click("#chat-form button")
+    page.fill("#ask-url", f"{sites['orrin-fell']}/orrin_fell_seed_library")
+    assert world.asked("orrin-fell") == []
+    page.get_by_role("button", name="Contact this library").click()
+    page.locator("#chat-consent .consent").wait_for()
+    assert all(r.url.endswith(".json") for r in world.asked("orrin-fell")), "more than its public files was read before the yes"
+    world.answer(["Allow once"], "#chat-consent")
+    until(page, "!lastGoodSeason.chat.busy")
+    assert "pel-flour-dusk in plot" in page.locator(".msg").last.inner_text(), page.locator(".msg").last.inner_text()
+    assert page.evaluate("localStorage.length") == 0
+
+
+@test
 def recorded_replies_are_labelled(browser, sites):
     page = World(browser, sites).open("pellworth")
     page.locator("#recorded-list button").first.click()

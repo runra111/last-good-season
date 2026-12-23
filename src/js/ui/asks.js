@@ -51,7 +51,7 @@ export class Asks {
   confirmSign() {
     const { here, elsewhere, season } = this.season.state();
     return this.dialog("Sign the season plan?", [
-      el("p", {}, `This closes the plan for ${season} at ${this.season.library.name}. It is kept in this browser only.`),
+      el("p", {}, `This writes the plan for ${season} into the season book of ${this.season.library.name}. It is kept in this browser only.`),
       el("ul", {}, here.map((entry) => el("li", {}, `${entry.name} in plot ${entry.plot}`))),
       elsewhere.length ? el("p", {}, `Agreed elsewhere: ${listWords(elsewhere.map((entry) => `${entry.name} at ${entry.library}`))}.`) : "",
     ], "Sign the plan", "Do not sign");
@@ -75,7 +75,7 @@ export class Asks {
       const input = el("input", { type: "url", id: "ask-url", placeholder: "https://example.org/library/network_name", autocomplete: "off" });
       const node = el("dialog", { "aria-labelledby": "ask-title" },
         el("h2", { tabIndex: -1, id: "ask-title" }, "Which library?"),
-        el("p", {}, "The agents want to ask a library this page does not know. Enter its network address, or cancel."),
+        el("p", {}, "The agents want to ask a library this page does not know. Enter its network address, or cancel. Its public agent files are read to check the address, then you are asked before its agents run."),
         el("label", { htmlFor: "ask-url" }, "Address", input),
         el("div", { class: "row" },
           el("button", { type: "button", class: "primary", onclick: () => node.close("yes") }, "Contact this library"),

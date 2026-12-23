@@ -63,7 +63,7 @@ export async function registerActions(actions) {
   });
   actions.register({
     name: "sign_season_plan",
-    description: "Signs the current plan into this library's season book, which closes the plan for the season. The browser asks the visitor to confirm. Call it only when the visitor asks to sign or record the plan.",
+    description: "Signs the current plan into this library's season book, where an agent cannot change it. The browser asks the visitor to confirm. Call it only when the visitor asks to sign or record the plan.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

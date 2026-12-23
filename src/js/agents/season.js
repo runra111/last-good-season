@@ -125,7 +125,7 @@ export class Season {
     for (const partner of this.partners) {
       const link = new PeerLink({ engine: this.engine, url: partner.url, label: partner.name, onCall: note });
       try {
-        this.changed("contacting", link.key);
+        this.changed("contacting", link.label);
         await link.open("Read its agent files, ask which varieties it must regrow and what it could grow. Sends ids, species and urgency of varieties. No model is used.");
         links.push(link);
       } catch (error) {

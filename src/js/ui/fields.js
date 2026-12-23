@@ -57,7 +57,8 @@ function mapMarkup({ plots, entries, outside, about, blankPlots }) {
   // Name each species' ring once, where the ring is inside the map.
   for (const { plot, r, metres, crops } of ringNames.values()) {
     const spot = [-90, 90, -45, 225, 45, 135, 0, 180].map((deg) => [plot.x + r * Math.cos((deg * Math.PI) / 180), -plot.y + r * Math.sin((deg * Math.PI) / 180)])
-      .find(([x, y]) => Math.abs(x) < HALF - 270 && Math.abs(y) < HALF - 120);
+      .find(([x, y]) => Math.abs(x) < HALF - 270 && Math.abs(y) < HALF - 120
+        && plots.every((other) => Math.abs(x - other.x) > 260 || Math.abs(y + other.y) > 190));
     if (spot) words += `<text class="map-text halo" x="${spot[0].toFixed(0)}" y="${(spot[1] + 20).toFixed(0)}" text-anchor="middle">${safe(crops.join(", "))} ${metres} m</text>`;
   }
   for (let i = 0; i < entries.length; i += 1) {

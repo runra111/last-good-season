@@ -135,7 +135,7 @@ class Page {
       $("#calls").replaceChildren();
       $("#round-status").textContent = "Waiting for your answer on the first library.";
     } else if (what === "contacting") {
-      $("#round-status").textContent = "Contacting a library.";
+      $("#round-status").textContent = `Waiting for your answer about ${detail}.`;
     } else if (what === "call") {
       this.addCall(detail);
     } else if (what === "step") {
