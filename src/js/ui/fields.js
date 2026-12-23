@@ -126,10 +126,12 @@ export class Fields {
     const key = this.keyOf(partner);
     const missing = this.states.get(key) || round?.missing?.find((row) => row.key === partner.url) || round?.failed?.find((row) => row.key === key);
     const entries = round?.plan[key];
-    const host = new URL(partner.url).host;
+    const name = round?.cards[key]?.library || partner.name;
+    const folder = new URL("./", partner.url);
+    const host = el("a", { href: folder.href }, `${folder.host}${folder.pathname.replace(/\/$/, "")}`);
     if (!entries) {
       const text = missing ? `Not in this plan: ${missing.reason}.` : "Not asked yet. This page knows only the address of this library.";
-      return this.panel(partner.name, host, el("div", { class: "ground blank" }, el("p", {}, text)));
+      return this.panel(name, host, el("div", { class: "ground blank" }, el("p", {}, text)));
     }
     const check = round.checks[key];
     const plots = check?.plots || [];
@@ -145,7 +147,7 @@ export class Fields {
       const gaps = (check?.clearances || []).slice(0, 3).map((gap) => this.gapBar(gap));
       ground = el("div", { class: "ground hidden-map" }, el("ul", {}, rows), gaps, el("p", {}, "This library keeps its plot positions to itself. It checked the distances on its own site."));
     }
-    return this.panel(partner.name, host, ground, plantedList(season, entries, key));
+    return this.panel(name, host, ground, plantedList(season, entries, key));
   }
 
   /** The distance between two plantings, drawn against the distance they need. */

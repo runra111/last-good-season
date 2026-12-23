@@ -33,6 +33,16 @@ class Page {
     this.outcome();
     this.tryOptions();
     this.showBook();
+    this.outsideCaller();
+  }
+
+  /** The demo's fourth site, which is not a library. */
+  async outsideCaller() {
+    try {
+      const { garden } = await (await fetch("kit.json")).json();
+      $("#garden-link").href = new URL(garden.url).href;
+      $("#garden-note").hidden = false;
+    } catch { /* the note stays hidden */ }
   }
 
   header() {

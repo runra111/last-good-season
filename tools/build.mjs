@@ -9,7 +9,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { publishedFiles } from "../src/js/agents/publish.js";
-import { gardenFiles } from "../src/garden/publish-garden.js";
+import { GARDEN, gardenFiles } from "../src/garden/publish-garden.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const LOCAL_SITES = {
@@ -62,7 +62,7 @@ export async function build({ sites = LOCAL_SITES, out = path.join(ROOT, "dist")
     // The recorded conversations were held on the first site's page, so only it plays them.
     if (key !== ORDER[0]) await write(folder, { "recordings.json": '{"conversations": []}\n' });
     const list = await kitList(folder, new Set([...Object.keys(files), ".nojekyll"]));
-    await write(folder, { "kit.json": `${JSON.stringify({ files: list, libraries: ORDER.map(address) }, null, 1)}\n` });
+    await write(folder, { "kit.json": `${JSON.stringify({ files: [...list, "kit.json"], libraries: ORDER.map(address), garden: { name: GARDEN.name, url: `${base("garden")}/` } }, null, 1)}\n` });
   }
   // The garden shares the runtime, the chat and the peer link, and has its own page and actions.
   const garden = path.join(out, "garden");
@@ -70,6 +70,8 @@ export async function build({ sites = LOCAL_SITES, out = path.join(ROOT, "dist")
   await cp(path.join(ROOT, "src", "garden"), garden, { recursive: true, filter: (from) => !from.endsWith("publish-garden.js") });
   await cp(path.join(ROOT, "runtime"), path.join(garden, "runtime"), { recursive: true });
   await write(garden, { ...gardenFiles(ORDER.map(address)), ".nojekyll": "" });
+  // Only used when the whole output is published as one site: the way in is the first library.
+  await write(out, { ".nojekyll": "", "index.html": `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Last Good Season</title><meta http-equiv="refresh" content="0; url=./${ORDER[0]}/"></head><body><p><a href="./${ORDER[0]}/">Last Good Season</a></p></body></html>\n` });
   return out;
 }
 
