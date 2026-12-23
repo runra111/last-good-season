@@ -9,10 +9,11 @@
 export const PUBLIC_FILE_TIMEOUT_MS = 8000;
 const inTime = () => AbortSignal.timeout(PUBLIC_FILE_TIMEOUT_MS);
 
+// The visitor approved this address only, so a redirect to another one fails (spec 5).
 export async function fetchManifest(originUrl) {
   const base = originUrl.replace(/\/$/, "");
   const url = `${base}/agent-manifest.json`;
-  const resp = await fetch(url, { credentials: "omit", signal: inTime() }); // public file: send no cookies
+  const resp = await fetch(url, { credentials: "omit", redirect: "error", signal: inTime() }); // public file: send no cookies
   if (!resp.ok) throw new Error(`manifest fetch ${resp.status} for ${url}`);
   const manifest = await resp.json();
   if (!Array.isArray(manifest?.networks) || !manifest.networks.length) throw new Error(`${url} lists no agent networks`);
@@ -20,7 +21,7 @@ export async function fetchManifest(originUrl) {
 }
 
 export async function fetchText(url) {
-  const resp = await fetch(url, { credentials: "omit", signal: inTime() }); // public file: send no cookies
+  const resp = await fetch(url, { credentials: "omit", redirect: "error", signal: inTime() }); // public file: send no cookies
   if (!resp.ok) throw new Error(`fetch ${resp.status} for ${url}`);
   return resp.text();
 }

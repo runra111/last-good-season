@@ -106,12 +106,13 @@ class World:
         page = self.page
         page.fill("#ask", text)
         page.click("#chat-form button")
-        buttons, dialogs, end = list(holder_buttons), [], time.time() + 60
+        always = holder_buttons if isinstance(holder_buttons, str) else None  # one answer for every card
+        buttons, dialogs, end = [] if always else list(holder_buttons), [], time.time() + 60
         while time.time() < end:
             page.wait_for_timeout(100)
             for holder in ("#chat-consent", "#consent"):
                 if page.locator(f"{holder} .consent").count():
-                    page.locator(f"{holder} .consent").get_by_role("button", name=buttons.pop(0)).click()
+                    page.locator(f"{holder} .consent").get_by_role("button", name=always or buttons.pop(0)).click()
             if page.locator("dialog").count():
                 dialogs.append(page.locator("dialog h2").inner_text())
                 page.locator("dialog").get_by_role("button", name=dialog or "Do not").click()
@@ -384,6 +385,50 @@ def a_typed_address_is_asked_about_and_not_stored(browser, sites):
     until(page, "!lastGoodSeason.chat.busy")
     assert "pel-flour-dusk in plot" in page.locator(".msg").last.inner_text(), page.locator(".msg").last.inner_text()
     assert page.evaluate("localStorage.length") == 0
+
+
+@test
+def a_denied_site_is_never_contacted(browser, sites):
+    world = World(browser, sites)
+    source = f"{sites['pellworth']}/agent-manifest.json"
+    manifest = json.loads(urllib.request.urlopen(source).read())
+    manifest["peer_policy"]["deny_origins"] = ["/".join(sites["tansy-quay"].split("/")[:3])]
+    world.context.route(source, lambda route: route.fulfill(status=200, body=json.dumps(manifest)))
+    page = world.open("pellworth")
+    page.click("#run-round")
+    until(page, "document.querySelector('.consent') || !document.querySelector('#run-round').disabled")
+    if page.locator("#consent .consent").count():
+        assert "Orrin Fell" in page.locator("#consent h3").inner_text()
+        world.answer(["Do not contact"])
+    until(page, "!document.querySelector('#run-round').disabled")
+    assert world.asked("tansy-quay") == []
+    assert "Policy" in page.inner_text("#round-status"), page.inner_text("#round-status")
+
+
+@test
+def a_redirect_to_another_address_is_refused(browser, sites):
+    world = World(browser, sites)
+    world.context.route(f"{sites['tansy-quay']}/agent-manifest.json", lambda route: route.fulfill(status=302, headers={"Location": f"{sites['garden']}/agent-manifest.json", "Access-Control-Allow-Origin": "*"}))
+    world.open("pellworth")
+    status = world.round(["Allow once", "Allow once"])
+    assert "Agreed with 1 library" in status and world.asked("garden") == [], status
+
+
+@test
+def an_endless_chain_of_calls_is_stopped(browser, sites):
+    """The stub model makes every agent hand the work on: to a partner, whose agent hands it back."""
+    world = World(browser, sites)
+    world.open("pellworth")
+
+    def reply(messages, tools):
+        onward = [name for name in tools if name.endswith("_seed_library")]
+        return (onward[0], {"request": "again"}) if onward else "nothing"
+
+    world.use_model(reply)
+    text, _ = world.ask("Go", "Allow once")
+    assert len(world.model_calls) < 100, len(world.model_calls)
+    assert "Working" not in text, text
+    print(f"      {len(world.model_calls)} model calls, then: {text.splitlines()[-1][:160]}")
 
 
 @test
