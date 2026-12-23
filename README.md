@@ -70,7 +70,7 @@ Two points to read with care:
 - The default router in the manifest is the fixed script (`browser://rules`, `mock: true`), because the site pays for no model. The conformance tool accepts this together with a `byok_router`. A visitor with a key runs the network on a model.
 - The spec's tool names no rule for how a network names a page action. This project uses `website_<action>` entries, as the reference skill does.
 
-The repository's own conformance tool gives **PASS** for all four sites, served on this computer. The output is in [docs/conformance](docs/conformance). Its one warning is that a local site uses http. It skipped the request to a real hosted model, because no key was set. Run it again after publishing:
+The repository's own conformance tool gives **PASS** for all four sites, served on this computer. The output is in [docs/conformance](docs/conformance). Its one warning is that a local site uses http. The one step it skipped is a request to a real hosted model, which needs a key. Run it again after publishing:
 
 ```
 node conformance/check_site.mjs https://<your address>/
