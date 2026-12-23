@@ -4,6 +4,8 @@ Seed libraries, each with its own agentic website, agree who regrows which varie
 
 **Open it:** https://runra111.github.io/pellworth-seed-library/ (no key and no sign-in needed)
 
+**Video:** https://youtu.be/0abutZYjIJQ (1:43)
+
 ![Seed trays of the Pellworth library in 2027](submission/shots/1-seed-trays-2027.png)
 
 **The problem.** A seed library keeps old garden varieties as living seed. Stored seed slowly dies, so every variety has a last season in which it can still be regrown. Varieties of one species cross if they flower too close together, and a safe planting needs many plants, so one library with a few plots cannot save everything that is due. Other libraries have free plots, but each has its own records, rules and limits.

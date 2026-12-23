@@ -8,6 +8,8 @@
 
 **Code:** https://github.com/runra111/last-good-season
 
+**Video:** https://youtu.be/0abutZYjIJQ (1:43, spoken by the entrant; subtitles in `submission/captions.srt`)
+
 **Track:** none named in the event rules that were available
 
 **Built with:** html, css, javascript, svg, json, agentic-web spec, neuro-san agent network schema, node.js, python, playwright, scipy

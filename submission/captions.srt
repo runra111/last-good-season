@@ -1,0 +1,83 @@
+1
+00:00:01,100 --> 00:00:04,800
+This is Last Good Season, a website for seed libraries.
+
+2
+00:00:04,800 --> 00:00:09,900
+Stored seed slowly dies. In these trays, the seeds with a white root are still alive.
+
+3
+00:00:13,100 --> 00:00:15,200
+I move the year, and more seeds die.
+
+4
+00:00:15,200 --> 00:00:17,700
+The forecast uses a published equation.
+
+5
+00:00:17,700 --> 00:00:20,900
+Here, four varieties have only one good season left.
+
+6
+00:00:26,100 --> 00:00:28,900
+To save a variety, you must grow it again.
+
+7
+00:00:28,900 --> 00:00:33,300
+But varieties of one crop must grow far apart, or they mix.
+
+8
+00:00:37,100 --> 00:00:39,800
+So this library asks two others.
+
+9
+00:00:39,800 --> 00:00:43,000
+Each one is a separate website with its own agents.
+
+10
+00:00:43,000 --> 00:00:45,600
+The page asks me before it contacts them.
+
+11
+00:00:51,000 --> 00:00:52,500
+Now they agree on a plan.
+
+12
+00:00:52,500 --> 00:00:54,900
+Alone, they save seven of nine varieties.
+
+13
+00:00:54,900 --> 00:00:56,900
+Together, they save all nine.
+
+14
+00:00:56,900 --> 00:00:59,500
+Each library checks its own plots.
+
+15
+00:01:04,000 --> 00:01:08,200
+The libraries are invented, but every question between the sites is real.
+
+16
+00:01:12,000 --> 00:01:16,400
+If someone plans a bad planting, the checker refuses it and says why.
+
+17
+00:01:20,000 --> 00:01:21,700
+I can also ask the agents.
+
+18
+00:01:21,700 --> 00:01:25,800
+Without a key, a fixed script answers, not a language model.
+
+19
+00:01:25,800 --> 00:01:27,600
+The page says this clearly.
+
+20
+00:01:32,100 --> 00:01:36,200
+A new library fills in this form and gets its own agentic website.
+
+21
+00:01:36,200 --> 00:01:40,200
+The code was made with Claude Code, under my direction.
