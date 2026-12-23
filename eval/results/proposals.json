@@ -1,0 +1,1412 @@
+{
+ "qwen3-vl:4b-instruct": {
+  "cases": 30,
+  "accepted": 15,
+  "refused": 15,
+  "refusedFor": {
+   "too close": 8,
+   "plot not allowed": 4,
+   "plot too full": 5,
+   "over a limit": 7
+  },
+  "acceptedAndBest": 4,
+  "rows": [
+   {
+    "n": 1,
+    "best": 1099,
+    "ok": true,
+    "value": 199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "best": 498,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-0 and lib1-0 are both beet and 167 m apart, 975 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "best": 1200,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-5 and lib0-6 are both common bean and 0 m apart, 3 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-4",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "best": 1100,
+    "ok": true,
+    "value": 1099,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "best": 400,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-3 and lib0-2 are both onion and 11 m apart, 488 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P4"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "best": 2200,
+    "ok": true,
+    "value": 1300,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "best": 2099,
+    "ok": true,
+    "value": 2099,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-5",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "best": 300,
+    "ok": true,
+    "value": 299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "best": 2000,
+    "ok": true,
+    "value": 200,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "best": 2099,
+    "ok": true,
+    "value": 1199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-5",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "best": 200,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-1: plot P1 has 17 m², 20 m² needed",
+     "plot P1 needs 20 m² and has 17 m²",
+     "3 grow-outs planned, the limit is 2"
+    ],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "best": 2000,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "3 grow-outs planned, the limit is 2"
+    ],
+    "entries": [
+     {
+      "id": "lib0-2",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "best": 2000,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-3 and lib0-2 are both lettuce and 0 m apart, 3 m needed",
+     "3 grow-outs planned, the limit is 2"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "best": 3000,
+    "ok": true,
+    "value": 1199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "best": 2300,
+    "ok": true,
+    "value": 2300,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "best": 498,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib1-1: plot P2 has 19 m², 36 m² needed",
+     "plot P2 needs 36 m² and has 19 m²"
+    ],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "best": 1998,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "5 grow-outs planned, the limit is 2"
+    ],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P4"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "best": 2000,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "4 grow-outs planned, the limit is 2"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P4"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "best": 1100,
+    "ok": true,
+    "value": 1100,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "best": 3100,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "plot P3 needs 72 m² and has 65 m²",
+     "lib0-3 and lib0-0 are both maize and 0 m apart, 488 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "best": 1399,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-4 and lib1-2 are both common bean and 0 m apart, 3 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P4"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "best": 1399,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-3 and lib1-2 are both onion and 0 m apart, 488 m needed",
+     "2 guests planned, the limit is 1"
+    ],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "best": 300,
+    "ok": true,
+    "value": 299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "best": 1100,
+    "ok": true,
+    "value": 1100,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-4",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "best": 200,
+    "ok": true,
+    "value": 199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "best": 3098,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib1-0: plot P1 has 13 m², 36 m² needed",
+     "plot P1 needs 36 m² and has 13 m²"
+    ],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "best": 1199,
+    "ok": true,
+    "value": 299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 28,
+    "best": 299,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-3 and lib0-0 are both maize and 305 m apart, 488 m needed",
+     "3 guests planned, the limit is 1"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 29,
+    "best": 2200,
+    "ok": true,
+    "value": 2199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-6",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "best": 2199,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib1-0: plot P1 has 14 m², 20 m² needed",
+     "plot P1 needs 20 m² and has 14 m²"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P4"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P1"
+     }
+    ]
+   }
+  ]
+ },
+ "gemma2:latest": {
+  "cases": 30,
+  "accepted": 21,
+  "refused": 9,
+  "refusedFor": {
+   "plot not allowed": 2,
+   "too close": 5,
+   "over a limit": 2,
+   "plot too full": 1
+  },
+  "acceptedAndBest": 7,
+  "rows": [
+   {
+    "n": 1,
+    "best": 1099,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib1-4: Library 0 does not take lettuce"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "best": 498,
+    "ok": true,
+    "value": 398,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "best": 1200,
+    "ok": true,
+    "value": 300,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "best": 1100,
+    "ok": true,
+    "value": 1100,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "best": 400,
+    "ok": true,
+    "value": 399,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "best": 2200,
+    "ok": true,
+    "value": 2200,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "best": 2099,
+    "ok": true,
+    "value": 2099,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "best": 300,
+    "ok": true,
+    "value": 299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "best": 2000,
+    "ok": true,
+    "value": 1999,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-6",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "best": 2099,
+    "ok": true,
+    "value": 2098,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "best": 200,
+    "ok": true,
+    "value": 200,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "best": 2000,
+    "ok": true,
+    "value": 2000,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "best": 2000,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-3 and lib1-2 are both lettuce and 0 m apart, 3 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "best": 3000,
+    "ok": true,
+    "value": 2100,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "best": 2300,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-6 and lib0-3 are both common bean and 0 m apart, 3 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "best": 498,
+    "ok": true,
+    "value": 299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "best": 1998,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "4 grow-outs planned, the limit is 2"
+    ],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "best": 2000,
+    "ok": true,
+    "value": 1099,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "best": 1100,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib1-0: plot P2 has 18 m², 20 m² needed",
+     "plot P2 needs 20 m² and has 18 m²"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "best": 3100,
+    "ok": true,
+    "value": 1298,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P3"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "best": 1399,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-1 and lib1-1 are both squash and 316 m apart, 488 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P4"
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "best": 1399,
+    "ok": true,
+    "value": 1299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-2",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-6",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-5",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "best": 300,
+    "ok": true,
+    "value": 299,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-0",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-1",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "best": 1100,
+    "ok": true,
+    "value": 1100,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "best": 200,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-0 and lib0-1 are both cowpea and 0 m apart, 49 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-0",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "best": 3098,
+    "ok": true,
+    "value": 2998,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-5",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P2"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P3"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "best": 1199,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "lib0-2 and lib0-1 are both common bean and 0 m apart, 3 m needed"
+    ],
+    "entries": [
+     {
+      "id": "lib0-2",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P1"
+     },
+     {
+      "id": "lib1-3",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 28,
+    "best": 299,
+    "ok": false,
+    "value": 0,
+    "problems": [
+     "2 guests planned, the limit is 1"
+    ],
+    "entries": [
+     {
+      "id": "lib0-3",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-1",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-0",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P1"
+     }
+    ]
+   },
+   {
+    "n": 29,
+    "best": 2200,
+    "ok": true,
+    "value": 2199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-6",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-5",
+      "plot": "P3"
+     },
+     {
+      "id": "lib1-2",
+      "plot": "P2"
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "best": 2199,
+    "ok": true,
+    "value": 2199,
+    "problems": [],
+    "entries": [
+     {
+      "id": "lib0-1",
+      "plot": "P4"
+     },
+     {
+      "id": "lib1-4",
+      "plot": "P2"
+     },
+     {
+      "id": "lib0-3",
+      "plot": "P1"
+     },
+     {
+      "id": "lib0-0",
+      "plot": "P3"
+     }
+    ]
+   }
+  ]
+ }
+}
